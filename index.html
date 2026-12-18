@@ -773,21 +773,17 @@
     // 更新「講義導航」按鈕狀態
     function updatePdfButton() {
       const btn = document.getElementById("pdfNavBtn");
-      if (currentUnit && currentUnit.pdfUrl && currentUnit.pdfUrl.trim() !== "") {
-        btn.classList.remove("disabled");
-        btn.title = "開啟本單元 PDF 講義";
-      } else {
-        btn.classList.add("disabled");
-        btn.title = "尚未設定本單元 pdfUrl（可在程式碼 UNITS_DATA 中填入）";
-      }
+      const available = Boolean(currentUnit?.pdfUrl?.trim());
+      btn.disabled = !available;
+      if (available) btn.classList.remove("disabled");
+      else btn.classList.add("disabled");
+      btn.textContent = available ? "📄 講義導航" : "📄 講義建置中";
+      btn.title = available ? "開啟本單元 PDF 講義" : "本單元尚未提供講義";
     }
 
     function openUnitPdf() {
-      if (currentUnit && currentUnit.pdfUrl && currentUnit.pdfUrl.trim() !== "") {
-        window.open(currentUnit.pdfUrl, "_blank");
-      } else {
-        alert(`目前【${currentUnit.title}】尚未綁定 pdfUrl 講義連結。\n您可在 index.html 的 UNITS_DATA["${currentUnitKey}"].pdfUrl 填入 Google Drive 或 GitHub PDF 網址即可啟用！`);
-      }
+      const url = currentUnit?.pdfUrl?.trim();
+      if (url) window.open(url, "_blank", "noopener,noreferrer");
     }
 
     function copyUnitUrl() {
