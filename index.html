@@ -1,177 +1,405 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI-329 雲端學院｜3～9 格幾何記憶矩陣（高一必修物理）</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top One｜高中化學線上學習網（108課綱）</title>
   <style>
     :root {
-      --bg-color: #0f172a;
-      --panel-bg: #1e293b;
-      --card-bg: #ffffff;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --core-bg: #fef9c3;
-      --core-border: #eab308;
-      --core-text: #854d0e;
-      --blank-bg: #0f172a;
-      --blank-border: #38bdf8;
-      --blank-text: #38bdf8;
-      --reveal-bg: #dcfce7;
-      --reveal-border: #16a34a;
-      --reveal-text: #15803d;
-      --text-dark: #0f172a;
-      --text-light: #f8fafc;
-      --border-subtle: #334155;
+      /* 白底清爽目錄配色 (Google Sites / phyelearning 風格) */
+      --bg: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #15803d;
+      --active-tab: #1f2937;
+      --soft-bg: #f9fafb;
+      --btn-blue: #2563eb;
+
+      /* 深藍科技風幾何記憶視窗配色 */
+      --tech-bg: #0b1120;
+      --tech-surface: #131c31;
+      --tech-border: #233252;
+      --tech-cyan: #38bdf8;
+      --tech-gold-bg: #fef08a;
+      --tech-gold-border: #eab308;
+      --tech-gold-text: #713f12;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background-color: var(--bg-color);
-      color: var(--text-light);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
 
-    /* 頂部標題與導航列 */
-    header {
-      width: 100%;
-      max-width: 1120px;
+    /* ===== 頂部水平導覽列 ===== */
+    .navbar {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .title-area h1 {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: #f8fafc;
-      letter-spacing: 1px;
-    }
-
-    .title-area p {
-      font-size: 0.88rem;
-      color: #94a3b8;
-      margin-top: 3px;
-    }
-
-    .nav-actions {
-      display: flex;
-      gap: 8px;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
       flex-wrap: wrap;
+      gap: 12px;
     }
 
-    /* 控制面板 */
-    .controls {
-      width: 100%;
-      max-width: 1120px;
-      background: var(--panel-bg);
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border-subtle);
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .brand span {
+      background: var(--active-tab);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 6px 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-tab:hover { background: #f3f4f6; }
+    .nav-tab.active { background: var(--active-tab); color: #fff; }
+
+    /* ===== 主內容區 (白底目錄) ===== */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+    }
+
+    .page-title-wrap {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .page-title {
+      font-size: 2rem;
+      font-weight: 800;
+      display: inline-block;
+      padding-bottom: 10px;
+      border-bottom: 6px solid var(--accent);
+    }
+
+    .chapter-block {
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .chapter-heading {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      color: #111827;
+    }
+
+    .section-links {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
+    }
+
+    .section-btn {
+      background: #fff;
+      border: 1.5px solid #d1d5db;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #1f2937;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .section-btn:hover {
+      border-color: var(--accent);
+      background: #f0fdf4;
+      color: var(--accent);
+    }
+
+    /* ===== 小節 2x4 學習矩陣 ===== */
+    .lesson-view { display: none; }
+    .lesson-view.active { display: block; }
+
+    .back-btn {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+    .back-btn:hover { background: #e5e7eb; }
+
+    .topic-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      padding-left: 12px;
+      border-left: 6px solid var(--accent);
+    }
+
+    .matrix-wrap {
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+
+    table.learning-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      border: 2px solid #1f2937;
+      background: #fff;
+    }
+
+    table.learning-matrix th,
+    table.learning-matrix td {
+      border: 1.5px solid #374151;
+      text-align: center;
+      padding: 14px 10px;
+      font-size: 1.02rem;
+    }
+
+    table.learning-matrix th {
+      background: #f3f4f6;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    table.learning-matrix td.row-label {
+      background: #f9fafb;
+      font-weight: 800;
+      width: 130px;
+    }
+
+    .cell-btn {
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 96px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1.5px solid transparent;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .cell-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .btn-check { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .btn-pdf { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+    .btn-geo-launch { background: #0f172a; color: #38bdf8; border-color: #1e293b; }
+    .btn-interactive { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+    .cell-btn.selected { box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.35); }
+
+    .content-panel {
+      background: var(--soft-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      min-height: 220px;
+    }
+
+    .panel-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: #1f2937;
+    }
+
+    .placeholder-box {
+      background: #fff;
+      border: 2px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .placeholder-box a {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 18px;
+      background: var(--btn-blue);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* 1+N 表格 */
+    .one-plus-n-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+    .one-plus-n-table th, .one-plus-n-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .one-plus-n-table th { background: #eff6ff; color: #1e3a8a; font-weight: 800; }
+    .mask-span { cursor: pointer; padding: 2px 6px; border-radius: 4px; }
+    .mask-span.masked { background: #1f2937; color: transparent; user-select: none; }
+
+    .toolbar-white {
+      display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .tool-btn-white {
+      padding: 6px 12px; border-radius: 6px; border: 1px solid #d1d5db;
+      background: #fff; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    }
+    .tool-btn-white:hover { background: #f3f4f6; }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===== 深藍科技風 3～9 幾何記憶矩陣彈窗 ===== */
+    .geo-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--tech-bg);
+      color: #f8fafc;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .geo-modal.open { display: block; }
+
+    .geo-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .geo-topbar {
+      display: flex;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
       margin-bottom: 16px;
     }
 
-    .control-left, .control-right {
+    .geo-header-title h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #f8fafc;
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
-      align-items: center;
+    }
+    .geo-header-title p {
+      font-size: 0.86rem;
+      color: #94a3b8;
+      margin-top: 2px;
     }
 
-    .control-group {
+    .geo-top-actions {
       display: flex;
-      align-items: center;
-      gap: 6px;
-      background: #0f172a;
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    label {
+    .tech-btn {
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f1f5f9;
+      padding: 8px 14px;
+      border-radius: 8px;
       font-size: 0.88rem;
       font-weight: 600;
-      color: #cbd5e1;
       cursor: pointer;
-    }
-
-    select {
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid #475569;
-      padding: 5px 8px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      max-width: 340px;
-    }
-
-    button {
-      padding: 8px 14px;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.15s ease;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    .tech-btn:hover { background: #334155; }
+    .tech-btn-blue { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .tech-btn-blue:hover { background: #1d4ed8; }
+    .tech-btn-green { background: #059669; border-color: #10b981; color: #fff; }
+    .tech-btn-green:hover { background: #047857; }
+    .tech-btn-close { background: #334155; border-color: #475569; color: #f8fafc; }
+
+    .geo-controls {
+      background: var(--tech-surface);
+      border: 1px solid var(--tech-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
     }
 
-    button:active { transform: scale(0.96); }
-
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-
-    .btn-success { background: #10b981; color: #fff; }
-    .btn-success:hover { background: #059669; }
-
-    .btn-secondary { background: #475569; color: #fff; }
-    .btn-secondary:hover { background: #334155; }
-
-    .btn-pdf { background: #f59e0b; color: #0f172a; }
-    .btn-pdf:hover { background: #d97706; }
-    .btn-pdf.disabled { background: #334155; color: #64748b; cursor: not-allowed; }
-
-    .btn-outline {
-      background: transparent;
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
       color: #cbd5e1;
-      border: 1px solid #475569;
     }
-    .btn-outline:hover { background: #334155; color: #fff; }
 
-    /* 幾何舞台區 */
-    .stage-wrapper {
-      width: 100%;
-      max-width: 1120px;
-      background: var(--panel-bg);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 16px;
-      position: relative;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    .geo-controls select {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.88rem;
+      max-width: 280px;
+    }
+
+    .geo-stage {
+      background: var(--tech-surface);
+      border: 1px solid var(--tech-border);
+      border-radius: 14px;
+      padding: 20px;
+      min-height: 520px;
     }
 
     .stage-header {
@@ -180,825 +408,889 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
-      padding: 0 6px;
+      margin-bottom: 16px;
     }
 
-    .unit-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .stage-unit-label {
       font-size: 1.15rem;
       font-weight: 800;
-      color: #38bdf8;
+      color: var(--tech-cyan);
     }
 
-    .geo-tag {
+    .stage-shape-badge {
       font-size: 0.82rem;
-      background: #0f172a;
-      color: #eab308;
-      border: 1px solid #eab308;
-      padding: 3px 10px;
-      border-radius: 99px;
       font-weight: 700;
+      color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      background: rgba(250, 204, 21, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
     }
 
-    /* 幾何畫布 (桌機絕對定位多邊形陣列) */
-    .geo-canvas {
+    /* 幾何空間畫布 (絕對定位節點 + SVG 虛線) */
+    .canvas-box {
       position: relative;
       width: 100%;
-      height: 600px;
-      background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+      height: 460px;
+      background: radial-gradient(circle at center, #16223d 0%, #0d1527 100%);
+      border: 1px solid #1e293b;
       border-radius: 12px;
-      border: 1px solid #334155;
       overflow: hidden;
     }
 
-    .geo-lines {
+    .canvas-lines {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 1;
     }
 
-    .geo-node {
+    .node-card {
       position: absolute;
+      width: 220px;
+      max-width: 31%;
       transform: translate(-50%, -50%);
-      width: 260px;
-      min-height: 124px;
-      background: var(--card-bg);
-      color: var(--text-dark);
-      border: 2.5px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 24px 12px 12px 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
       cursor: pointer;
-      user-select: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      border: 2px solid #e2e8f0;
       z-index: 2;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
     }
 
-    .geo-node:hover {
-      transform: translate(-50%, -52%) scale(1.03);
-      box-shadow: 0 12px 26px rgba(56, 189, 248, 0.25);
-      z-index: 5;
+    .node-card:hover {
+      transform: translate(-50%, -52%);
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.25);
     }
 
-    .node-badge {
-      position: absolute;
-      top: 6px;
-      left: 10px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: #64748b;
-    }
-
-    /* 核心節點樣式 */
-    .geo-node.is-core {
-      background: var(--core-bg);
-      border-color: var(--core-border);
-      border-width: 3px;
-      width: 280px;
+    .node-card.core {
+      background: var(--tech-gold-bg);
+      border-color: var(--tech-gold-border);
+      color: var(--tech-gold-text);
       z-index: 3;
     }
 
-    .geo-node.is-core .node-badge {
-      color: var(--core-text);
+    .node-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+    .node-card.core .node-tag {
+      color: #a16207;
     }
 
     .node-title {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
-      color: #1e3a8a;
+      color: #1e40af;
       margin-bottom: 4px;
-    }
-
-    .geo-node.is-core .node-title {
-      color: #92400e;
-      font-size: 1.05rem;
-    }
-
-    .node-body {
-      font-size: 0.88rem;
-      font-weight: 600;
-      line-height: 1.4;
-      color: #334155;
-      white-space: pre-line;
-    }
-
-    /* 挖空狀態 */
-    .geo-node.is-blank {
-      background: var(--blank-bg) !important;
-      border-color: var(--blank-border) !important;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
-    }
-
-    .geo-node.is-blank .node-badge {
-      color: #94a3b8;
-    }
-
-    .geo-node.is-blank .node-title {
-      display: none;
-    }
-
-    .geo-node.is-blank .node-body {
-      color: var(--blank-text);
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: 3px;
-    }
-
-    /* 公布答案狀態 */
-    .geo-node.is-revealed {
-      background: var(--reveal-bg) !important;
-      border-color: var(--reveal-border) !important;
-    }
-
-    .geo-node.is-revealed .node-title {
-      color: var(--reveal-text);
-    }
-
-    .footer-hint {
-      margin-top: 12px;
-      font-size: 0.85rem;
-      color: #94a3b8;
       text-align: center;
     }
-
-    kbd {
-      background: #334155;
-      color: #f8fafc;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: 700;
+    .node-card.core .node-title {
+      color: #854d0e;
     }
 
-    /* 編輯視窗 */
-    .modal-overlay {
-      display: none;
-      position: fixed;
+    .node-desc {
+      font-size: 0.8rem;
+      color: #334155;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .node-card.masked .node-title,
+    .node-card.masked .node-desc {
+      visibility: hidden;
+    }
+    .node-card.masked::after {
+      content: "點擊揭曉答案";
+      position: absolute;
       inset: 0;
-      background: rgba(15, 23, 42, 0.8);
-      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
       justify-content: center;
-      align-items: center;
-      z-index: 100;
-      padding: 16px;
-    }
-
-    .modal-overlay.open { display: flex; }
-
-    .modal-box {
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid #475569;
-      padding: 20px;
-      border-radius: 16px;
-      max-width: 820px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #334155;
-    }
-
-    .edit-controls {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .edit-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .edit-card {
-      background: #0f172a;
-      border: 1px solid #334155;
-      padding: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #38bdf8;
+      background: rgba(15, 23, 42, 0.94);
       border-radius: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    /* 8/9 格九宮格 CSS 排版 */
+    .grid-9-board {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 16px;
+      background: radial-gradient(circle at center, #16223d 0%, #0d1527 100%);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+    }
+
+    .grid-9-board .node-card {
+      position: relative;
+      transform: none;
+      width: 100%;
+      max-width: 100%;
+      min-height: 120px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      justify-content: center;
+    }
+    .grid-9-board .node-card:hover { transform: translateY(-2px); }
+
+    .grid-empty-center {
+      border: 2px dashed #334155;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      font-size: 0.85rem;
+      min-height: 120px;
     }
 
-    .edit-card.core-card {
-      border-color: #eab308;
+    /* 編輯面板 */
+    .edit-drawer {
+      display: none;
+      margin-top: 16px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
     }
-
-    .edit-card input, .edit-card textarea {
-      width: 100%;
+    .edit-drawer.open { display: block; }
+    .edit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .edit-item {
       background: #1e293b;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+    }
+    .edit-item label {
+      display: block;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .edit-item input, .edit-item textarea {
+      width: 100%;
+      background: #0f172a;
       color: #f8fafc;
       border: 1px solid #475569;
       border-radius: 6px;
       padding: 6px 8px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      font-family: inherit;
     }
 
-    .edit-card textarea {
-      height: 64px;
-      resize: vertical;
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #38bdf8;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 200;
     }
+    .toast.show { opacity: 1; }
 
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    /* 手機版自動切換為雙欄／單欄響應式卡片，避免重疊 */
-    @media (max-width: 860px) {
-      .geo-canvas {
-        height: auto;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 12px;
-        padding: 14px;
-      }
-      .geo-lines { display: none; }
-      .geo-node {
-        position: relative;
-        left: auto !important;
-        top: auto !important;
-        transform: none !important;
-        width: 100% !important;
-      }
-      .geo-node:hover {
-        transform: translateY(-2px) !important;
-      }
+    @media (max-width: 720px) {
+      .canvas-box { height: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+      .canvas-lines { display: none; }
+      .node-card { position: relative; transform: none; width: 100%; max-width: 100%; }
+      .grid-9-board { grid-template-columns: 1fr; }
+      .page-title { font-size: 1.55rem; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="title-area">
-      <h1>📐 3～9 格幾何記憶矩陣（高一必修物理）</h1>
-      <p>依章節節點數自動切換多邊形幾何陣列，結合「1+N 因果推演」與主動提取盲測</p>
-    </div>
-    <div class="nav-actions">
-      <button class="btn-pdf" id="pdfNavBtn" onclick="openUnitPdf()">📄 講義導航</button>
-      <button class="btn-outline" onclick="copyUnitUrl()">🔗 複製單元連結</button>
-    </div>
-  </header>
+  <!-- ===== 白底清爽導覽列 ===== -->
+  <nav class="navbar">
+    <div class="brand" id="brandHomeBtn"><span>Top One</span> 高中化學線上學習網</div>
+    <div class="nav-tabs" id="navTabs"></div>
+  </nav>
 
-  <!-- 控制面板 -->
-  <div class="controls">
-    <div class="control-left">
-      <div class="control-group">
-        <label for="unitSelect">選擇單元：</label>
-        <select id="unitSelect" onchange="handleUnitChange()"></select>
+  <!-- ===== 白底主內容 ===== -->
+  <main class="container">
+    <!-- 目錄視圖 -->
+    <div id="catalogView">
+      <div class="page-title-wrap">
+        <h1 class="page-title" id="volumeTitle">選修化學Ⅲ（108課綱）</h1>
       </div>
+      <div id="chapterList"></div>
     </div>
 
-    <div class="control-right">
-      <div class="control-group">
-        <label for="blankCount">挖空：</label>
-        <select id="blankCount">
-          <option value="1" selected>1 格</option>
-          <option value="2">2 格</option>
-          <option value="3">3 格</option>
-        </select>
-        <input type="checkbox" id="protectCore" checked>
-        <label for="protectCore" title="保留核心錨點不被挖空">保留核心</label>
+    <!-- 小節 2x4 學習矩陣視圖 -->
+    <div id="lessonView" class="lesson-view">
+      <button class="back-btn" id="backBtn">← 返回章節目錄</button>
+      <h2 class="topic-title" id="lessonTopicTitle">主題：1-1 可逆化學反應與化學平衡</h2>
+
+      <div class="matrix-wrap">
+        <table class="learning-matrix">
+          <thead>
+            <tr>
+              <th></th>
+              <th>觀念</th>
+              <th>題目</th>
+              <th>幾何記憶 (3~9)</th>
+              <th>1+N</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-label">動畫</td>
+              <td><button class="cell-btn btn-check" data-mode="anim_concept">✔ 觀看</button></td>
+              <td><button class="cell-btn btn-check" data-mode="anim_quiz">✔ 觀看</button></td>
+              <td><button class="cell-btn btn-geo-launch" id="openGeoModalBtn">⚡ 深藍互動</button></td>
+              <td><button class="cell-btn btn-interactive" data-mode="one_n_interactive">互動</button></td>
+            </tr>
+            <tr>
+              <td class="row-label">PDF 圖檔</td>
+              <td><button class="cell-btn btn-pdf" data-mode="pdf_concept">✔ 開啟</button></td>
+              <td><button class="cell-btn btn-pdf" data-mode="pdf_quiz">✔ 開啟</button></td>
+              <td style="color:#d1d5db;">—</td>
+              <td style="color:#d1d5db;">—</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <button class="btn-primary" onclick="jumpBlanks()">🎲 隨機跳格挖空</button>
-      <button class="btn-success" onclick="revealAll()">👁️ 顯示答案</button>
-      <button class="btn-secondary" onclick="resetAll()">🔄 全部顯示</button>
-      <button class="btn-outline" onclick="openEditModal()">✏️ 自訂／調格數</button>
+      <div class="content-panel" id="contentPanel"></div>
+    </div>
+  </main>
+
+  <footer>Top One 數位學習平台｜108 課綱翰林版高中化學（必修～選修Ⅴ）</footer>
+
+  <!-- ===== 深藍科技風 3～9 幾何記憶矩陣彈窗 ===== -->
+  <div class="geo-modal" id="geoModal">
+    <div class="geo-inner">
+      <div class="geo-topbar">
+        <div class="geo-header-title">
+          <h2>📐 3～9 格幾何記憶矩陣（高中化學）</h2>
+          <p>依章節節點數自動切換多邊形幾何陣列，結合「1+N 因果推演」與主動提取盲測</p>
+        </div>
+        <div class="geo-top-actions">
+          <button class="tech-btn" id="geoPdfNavBtn">📄 講義導航</button>
+          <button class="tech-btn" id="geoCopyLinkBtn">🔗 複製單元連結</button>
+          <button class="tech-btn tech-btn-close" id="closeGeoModalBtn">✕ 返回白底目錄</button>
+        </div>
+      </div>
+
+      <div class="geo-controls">
+        <div class="ctrl-group">
+          <label for="geoUnitSelect">選擇單元：</label>
+          <select id="geoUnitSelect"></select>
+        </div>
+        <div class="ctrl-group">
+          <label for="maskCountSelect">挖空：</label>
+          <select id="maskCountSelect">
+            <option value="1">1 格</option>
+            <option value="2">2 格</option>
+            <option value="3">3 格</option>
+            <option value="all">全部外圍格</option>
+          </select>
+          <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+            <input type="checkbox" id="keepCoreChk" checked /> 保留核心
+          </label>
+        </div>
+        <button class="tech-btn tech-btn-blue" id="randomMaskBtn">🎲 隨機跳格挖空</button>
+        <button class="tech-btn tech-btn-green" id="revealOneBtn">👁 顯示答案</button>
+        <button class="tech-btn" id="showAllGeoBtn">🔄 全部顯示</button>
+        <button class="tech-btn" id="toggleEditBtn">✏️ 自訂 / 調格數</button>
+      </div>
+
+      <div class="geo-stage">
+        <div class="stage-header">
+          <div class="stage-unit-label" id="stageUnitLabel"></div>
+          <div class="stage-shape-badge" id="stageShapeBadge"></div>
+        </div>
+        <div id="geoBoard"></div>
+      </div>
+
+      <!-- 線上編輯抽屜 -->
+      <div class="edit-drawer" id="editDrawer">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div class="ctrl-group">
+            <label for="shapeCountSelect"><strong>切換此單元格數 (3～9)：</strong></label>
+            <select id="shapeCountSelect">
+              <option value="3">3 格：核心三角</option>
+              <option value="4">4 格：菱形四面體</option>
+              <option value="5">5 格：十字核心星陣列</option>
+              <option value="6">6 格：雙錐六頂點</option>
+              <option value="7">7 格：中心雙錐七星</option>
+              <option value="8">8 格：空心九宮格</option>
+              <option value="9">9 格：完整九宮格</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="tech-btn tech-btn-green" id="saveGeoEditBtn">💾 儲存此單元設定</button>
+            <button class="tech-btn" id="closeEditBtn">收合編輯區</button>
+          </div>
+        </div>
+        <div class="edit-grid" id="editGrid"></div>
+      </div>
     </div>
   </div>
 
-  <!-- 幾何矩陣主舞台 -->
-  <div class="stage-wrapper">
-    <div class="stage-header">
-      <div class="unit-badge" id="stageTitle">載入中...</div>
-      <div class="geo-tag" id="geoShapeLabel">幾何陣列</div>
-    </div>
-
-    <div class="geo-canvas" id="geoCanvas">
-      <svg class="geo-lines" id="geoLines" viewBox="0 0 1000 600" preserveAspectRatio="none"></svg>
-    </div>
-  </div>
-
-  <div class="footer-hint">
-    💡 快捷鍵：按 <kbd>空白鍵 Space</kbd> 隨機跳格挖空 ｜ 按 <kbd>Enter</kbd> 顯示答案 ｜ 直接點擊任一卡片可單獨挖空或翻牌核對
-  </div>
-
-  <!-- 編輯與節點數調整彈窗 -->
-  <div class="modal-overlay" id="editModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2>✏️ 編輯幾何節點內容（支援 3～9 格動態切換）</h2>
-        <button class="btn-outline" style="padding:4px 10px;" onclick="closeEditModal()">✕</button>
-      </div>
-
-      <div class="edit-controls">
-        <label for="nodeCountSelect">節點總數（3～9 格）：</label>
-        <select id="nodeCountSelect" onchange="changeEditNodeCount()">
-          <option value="3">3 格（正三角形推演）</option>
-          <option value="4">4 格（菱形四象限）</option>
-          <option value="5">5 格（十字核心星）</option>
-          <option value="6">6 格（正方形＋雙頂點）</option>
-          <option value="7">7 格（六角蜂巢星＋中心核心）</option>
-          <option value="8">8 格（八角星環）</option>
-          <option value="9">9 格（3×3 九宮格矩陣）</option>
-        </select>
-        <span style="font-size:0.84rem; color:#94a3b8;">（第 1 格預設為★核心錨點）</span>
-      </div>
-
-      <div class="edit-list" id="editList"></div>
-
-      <div class="modal-footer">
-        <button class="btn-outline" onclick="closeEditModal()">取消</button>
-        <button class="btn-primary" onclick="saveEdits()">💾 套用至當前畫面</button>
-      </div>
-    </div>
-  </div>
+  <div class="toast" id="toast">已複製！</div>
 
   <script>
-    // 高一必修物理 7 大章節完整資料庫 (對應《高一必修物理.txt》)
-    const UNITS_DATA = {
-      "PHY-1-1": {
-        title: "[PHY-1-1] Ch.1 科學態度與方法",
-        pdfUrl: "", // 可填入對應 Google Drive 或 GitHub PDF 網址
-        coreIndex: 0,
-        nodes: [
-          { title: "★ 核心「1」：科學精神與實證", body: "客觀觀察、大膽假設、實驗驗證\n可重複檢驗且具可否證性" },
-          { title: "1-1 科學的態度", body: "實事求是、懷疑精神、\n尊重數據與理性思辨" },
-          { title: "1-2 科學的方法", body: "觀察 ➔ 提問 ➔ 假設 ➔ 實驗\n➔ 分析結論（控制變因法）" },
-          { title: "1-3 物理學的演進", body: "古典力學(牛頓) ➔ 電磁學(馬克士威)\n➔ 相對論與量子力學(近代物理)" },
-          { title: "1-4 國際單位制 (SI)", body: "七大基本量：長(m)、質(kg)、時(s)、\n電(A)、溫(K)、物(mol)、光(cd)" }
+    const STORAGE_KEY = "topone_chem_hybrid_v1";
+
+    // ===== 108 課綱翰林版高中化學 6 大冊完整目錄 =====
+    const CHEMISTRY_DATA = [
+      {
+        id: "comp", tab: "高一化學(必修)", title: "高一必修化學（108課綱）",
+        chapters: [
+          { ch: "第一章 物質的分類與組成", sections: ["1-1 物質的分類、分離及狀態", "1-2 化學的基本定律與莫耳", "1-3 原子結構與元素週期表", "1-4 物質的化學鍵、構造及特性"] },
+          { ch: "第二章 化學式與化學計量", sections: ["2-1 化學式與百分組成", "2-2 化學反應式", "2-3 化學計量", "2-4 化學反應中的能量變化"] },
+          { ch: "第三章 溶液與常見的化學反應", sections: ["3-1 溶液的種類與特性", "3-2 溶解度", "3-3 酸鹼反應", "3-4 氧化還原反應"] },
+          { ch: "第四章 生活化學", sections: ["4-1 生活中常見的有機物質", "4-2 科學與人文", "4-3 資源與永續發展"] }
         ]
       },
-      "PHY-1-2": {
-        title: "[PHY-1-2] Ch.2 物質的組成與交互作用",
-        pdfUrl: "",
-        coreIndex: 0,
-        nodes: [
-          { title: "★ 核心「1」：微觀尺度與四大作用力", body: "萬物由原子與基本粒子組成\n自然界一切變化皆源於四種基本力" },
-          { title: "2-1 物質的三態", body: "固態(固定形狀體積)、液態(固定體積)、\n氣態(分子間距大、無固定形狀體積)" },
-          { title: "2-2 原子結構發展史", body: "道耳頓(實心球) ➔ 湯姆森(電子)\n➔ 拉塞福(原子核) ➔ 波耳(能階) ➔ 夸克" },
-          { title: "2-3-1 重力（萬有引力）", body: "質量間互相吸引、作用距離無限遠\n強度最弱，但主導天體星系運行" },
-          { title: "2-3-2 電磁力", body: "電荷間吸引或排斥、作用距離無限遠\n主導日常接觸力、摩擦力與化學鍵" },
-          { title: "2-3-3 強力（強核力）", body: "束縛原子核內質子、中子與夸克\n四力中最強，但作用範圍僅 10⁻¹⁵ m" },
-          { title: "2-3-4 弱力（弱核力）", body: "主導原子核 β 衰變與中子變質子\n作用範圍極短（約 10⁻¹⁸ m）" }
+      {
+        id: "elec1", tab: "選修化學Ⅰ", title: "選修化學Ⅰ（108課綱）",
+        chapters: [
+          { ch: "第一章 化學反應與能量", sections: ["1-1 化學反應的限量試劑與產率", "1-2 各種能量形式的轉換", "1-3 反應熱的特性與赫斯定律", "1-4 莫耳燃燒熱與莫耳生成熱"] },
+          { ch: "第二章 氣體", sections: ["2-1 大氣的組成與氣體的通性", "2-2 氣體定律", "2-3 理想氣體", "2-4 分壓"] },
+          { ch: "第三章 溶液的性質", sections: ["3-1 物質的鑑定與溶液", "3-2 蒸氣壓", "3-3 溶液的沸點、凝固點及滲透壓", "3-4 水溶液的依數性"] }
         ]
       },
-      "PHY-1-3": {
-        title: "[PHY-1-3] Ch.3 物體的運動與牛頓定律",
-        pdfUrl: "",
-        coreIndex: 0,
-        nodes: [
-          { title: "★ 核心「1」：受力決定加速度", body: "無淨力維持慣性；有淨力產生加速度\nF = ma 串聯運動學圖形與行星軌道" },
-          { title: "3-1-1 運動基本物理量", body: "位移(向量) vs 路徑長(純量)\n速度(位移/時) vs 加速度(速度變化率)" },
-          { title: "3-1-2 運動函數圖形", body: "x-t 圖斜率＝速度\nv-t 圖斜率＝加速度、面積＝位移" },
-          { title: "3-1-3 等加速度與落體", body: "自由落體(v₀=0, a=g) 與鉛直上拋\n最高點瞬時速度為 0，但加速度仍為 g" },
-          { title: "3-2-1~4 常見力學分析", body: "彈力(F=kx)、靜摩擦(外力平衡)、動摩擦\n正向力(垂直接觸面)、視重(磅秤讀數)" },
-          { title: "3-2-5 牛頓第一定律", body: "慣性定律：合力為 0 時，靜者恆靜、\n動者恆作等速度直線運動" },
-          { title: "3-2-6 牛頓第二定律", body: "運動定律：F_net = m · a\n加速度方向永遠與淨力方向相同" },
-          { title: "3-2-7 牛頓第三定律", body: "作用力與反作用力：大小相等、方向相反\n作用在「不同物體」上，絕不互相抵消" },
-          { title: "3-3 克卜勒行星三定律", body: "1.橢圓軌道(太陽在焦點) 2.等面積速率\n3.週期平方與平均軌道半徑立方成正比" }
+      {
+        id: "elec2", tab: "選修化學Ⅱ", title: "選修化學Ⅱ（108課綱）",
+        chapters: [
+          { ch: "第一章 原子構造與性質", sections: ["1-1 光的性質", "1-2 原子光譜與波耳的氫原子模型", "1-3 原子軌域", "1-4 電子組態", "1-5 元素性質的週期性"] },
+          { ch: "第二章 物質的性質與化學鍵", sections: ["2-1 化學鍵的種類", "2-2 單鍵與多鍵", "2-3 混成軌域", "2-4 價殼層電子對互斥理論與分子形狀", "2-5 鍵極性與分子極性", "2-6 分子間的作用力"] },
+          { ch: "第三章 化學反應速率", sections: ["3-1 反應速率", "3-2 碰撞理論", "3-3 影響反應速率的因素"] }
         ]
       },
-      "PHY-1-4": {
-        title: "[PHY-1-4] Ch.4 電與磁的統一",
-        pdfUrl: "",
-        coreIndex: 0,
-        nodes: [
-          { title: "★ 核心「1」：電生磁、磁生電、光即電磁波", body: "運動電荷產生磁場；磁通量變化生電場\n馬克士威整合電磁方程式預言電磁波" },
-          { title: "4-1-1~3 幾何光學", body: "反射定律(入射角=反射角、光槓桿轉2θ)\n折射司乃耳定律(n₁sinθ₁ = n₂sinθ₂)" },
-          { title: "4-1-4~6 物理光學", body: "水波槽與光的干涉(波峰遇波峰加強)\n繞射(遇狹縫或障礙物波向兩旁彎曲)" },
-          { title: "4-2 電流磁效應", body: "厄斯特發現電流生磁（右手安培定則）\n長直導線、環形線圈、螺線管磁場" },
-          { title: "4-3 電磁感應", body: "法拉第定律：磁通量隨時間變化生電流\n冷次定律：感應磁場永遠抵抗原磁通變化" },
-          { title: "4-4~5 電磁理論與都卜勒", body: "電磁波為橫波、光速 c = 3×10⁸ m/s\n都卜勒效應：波源與觀察者接近頻率變高" }
+      {
+        id: "elec3", tab: "選修化學Ⅲ", title: "選修化學Ⅲ（108課綱）",
+        chapters: [
+          { ch: "第一章 化學平衡", sections: ["1-1 可逆化學反應與化學平衡", "1-2 平衡常數與計算", "1-3 勒沙特列原理"] },
+          { ch: "第二章 沉澱反應與溶解平衡", sections: ["2-1 沉澱反應和離子的分離與確認", "2-2 溶解平衡與溶度積的關係"] },
+          { ch: "第三章 酸鹼反應", sections: ["3-1 酸與鹼的命名", "3-2 布洛酸鹼學說", "3-3 酸鹼的解離平衡", "3-4 鹽類", "3-5 緩衝溶液", "3-6 酸鹼滴定與滴定曲線"] }
         ]
       },
-      "PHY-1-5": {
-        title: "[PHY-1-5] Ch.5 能量與熱力學",
-        pdfUrl: "",
-        coreIndex: 0,
-        nodes: [
-          { title: "★ 核心「1」：能量守恆與形式轉換", body: "能量不會憑空產生或消失，只會轉換形式\n總能量（力學能＋熱能＋質能）恆守恆" },
-          { title: "5-1-1~3 功與功能定理", body: "功 W = F·s·cosθ（力垂直位移不作功）\n功率 P = W/t；合力作功＝動能變化 ΔK" },
-          { title: "5-1-4 力學能守恆", body: "僅受重力或彈力作功時（無摩擦阻力）\n動能 K ＋ 位能 U ＝ 定值" },
-          { title: "5-2 微觀尺度熱運動", body: "溫度是分子平均動能的巨觀指標\n絕對零度 0 K = -273.15 °C" },
-          { title: "5-3 功與熱的轉換", body: "焦耳實驗證明熱是一種能量形式\n熱功當量：1 卡（cal）≈ 4.186 焦耳（J）" },
-          { title: "5-4 質能互換與核能", body: "愛因斯坦質能互換：E = Δm · c²\n核分裂（核電廠）與核融合（太陽能量）" }
+      {
+        id: "elec4", tab: "選修化學Ⅳ", title: "選修化學Ⅳ（108課綱）",
+        chapters: [
+          { ch: "第一章 氧化還原反應與電化學", sections: ["1-1 氧化數", "1-2 氧化還原反應式的平衡", "1-3 氧化還原滴定", "1-4 電化電池與電池電壓", "1-5 電解與電鍍"] },
+          { ch: "第二章 科學在生活中的應用", sections: ["2-1 常見非金屬", "2-2 常見金屬與常見合金", "2-3 先進材料"] }
         ]
       },
-      "PHY-1-6": {
-        title: "[PHY-1-6] Ch.6 量子現象",
-        pdfUrl: "",
-        coreIndex: 0,
-        nodes: [
-          { title: "★ 核心「1」：能量不連續（量子化）", body: "微觀世界的能量與光皆是一份一份的\n光與物質同時具備「波動性」與「粒子性」" },
-          { title: "6-1 黑體輻射與普朗克", body: "古典物理遇「紫外災變」失敗\n普朗克提出能量量子化：E = h · f" },
-          { title: "6-2 光電效應（光量子論）", body: "愛因斯坦光量子論：光由光子組成\n須高於「底限頻率」才打出電子，與光強無關" },
-          { title: "6-3 波粒二象性（物質波）", body: "德布羅意提出運動粒子皆具波動性\n物質波波長 λ = h / p = h / (mv)" },
-          { title: "6-4-1~2 波耳氫原子模型", body: "修正拉塞福模型崩潰困境\n電子僅能存在特定穩定能階，不輻射電磁波" },
-          { title: "6-4-3 原子能階躍遷", body: "電子由高能階跳回低能階 ➔ 放出特定頻率光子\n形成不連續的「明線發射光譜」" }
+      {
+        id: "elec5", tab: "選修化學Ⅴ", title: "選修化學Ⅴ（108課綱）",
+        chapters: [
+          { ch: "第一章 有機化學", sections: ["1-1 有機化合物的結構與組成", "1-2 官能基", "1-3 烴", "1-4 醇、醚及酚", "1-5 醛、酮、羧酸及酯", "1-6 胺與醯胺", "1-7 聚合物與聚合反應", "1-8 天然聚合物", "1-9 人造聚合物"] },
+          { ch: "第二章 環境化學", sections: ["2-1 科學、科技、社會及人文", "2-2 科學模型的特性與演變", "2-3 環境污染與防治", "2-4 資源與永續發展"] }
         ]
-      },
-      "PHY-1-7": {
-        title: "[PHY-1-7] Ch.7 宇宙學",
-        pdfUrl: "",
-        coreIndex: 0,
+      }
+    ];
+
+    // 預設精選資源 (其餘單元自動產生可編輯範本)
+    const DEFAULT_RESOURCES = {
+      "elec3__1-1 可逆化學反應與化學平衡": {
+        animConceptUrl: "",
+        animQuizUrl: "",
+        pdfConceptUrl: "",
+        pdfQuizUrl: "",
+        onePlusN: [
+          { label: "核心觀念 (1)", content: "可逆反應達平衡的本質是 r正 = r逆 > 0" },
+          { label: "衍生判斷 A", content: "密閉容器中顏色不再變深或變淺 → 已達平衡" },
+          { label: "衍生判斷 B", content: "總壓不再變化（前後氣體係數不同時）→ 已達平衡" },
+          { label: "衍生判斷 C", content: "加入催化劑只加快達平衡時間，不改變平衡狀態" }
+        ],
+        count: 5,
         nodes: [
-          { title: "★ 核心「1」：宇宙正在膨脹且加速中", body: "星系光譜紅移證明空間正在膨脹\n大霹靂起源 ＋ 暗能量驅動加速膨脹" },
-          { title: "7-1 宇宙大霹靂 (Big Bang)", body: "約 138 億年前由極高溫高密度奇異點誕生\n證據：星系紅移、宇宙微波背景輻射(CMB)" },
-          { title: "7-2 暗物質與暗能量", body: "暗物質提供額外引力維持星系旋轉\n暗能量產生排斥效應，推動宇宙加速膨脹" },
-          { title: "7-3 哈伯定律", body: "遙遠星系遠離速率 v 與距離 d 成正比\nv = H₀ · d（距離越遠，紅移越大、退行越快）" },
-          { title: "7-4 愛因斯坦場方程式", body: "廣義相對論核心：物質能量決定時空曲率\n時空曲率引導物質運動（重力即幾何彎曲）" }
+          { title: "★ 核心「1」：動態平衡本質", desc: "正、逆反應速率相等 (r正 = r逆 > 0)\n微觀仍在進行，巨觀性質不變" },
+          { title: "必要條件", desc: "必須處於「密閉系統」且「定溫」\n缺一無法維持真正的化學平衡" },
+          { title: "雙向可達性", desc: "從反應物或從生成物出發\n在同溫下皆可達成相同平衡狀態" },
+          { title: "巨觀特徵", desc: "各物種濃度、顏色、總壓維持定值\n注意：濃度不一定相等！" },
+          { title: "常見實例與陷阱", desc: "N₂O₄(g) ⇌ 2 NO₂(g)\n陷阱：以為平衡時係數比 = 莫耳數比" }
         ]
       }
     };
 
-    // 3～9 格多邊形幾何座標映射表 (百分比 0~100，第 0 筆為核心位置)
-    const GEOMETRY_LAYOUTS = {
+    const SHAPE_LABELS = {
+      3: "3 格：核心三角",
+      4: "4 格：菱形四面體",
+      5: "5 格：十字核心星陣列",
+      6: "6 格：雙錐六頂點",
+      7: "7 格：中心雙錐七星",
+      8: "8 格：空心九宮格",
+      9: "9 格：完整九宮格"
+    };
+
+    // 幾何節點座標 (百分比 x, y) 與連線索引
+    const SHAPE_LAYOUTS = {
       3: {
-        name: "3 格：正三角形推演陣列",
-        coords: [
-          { x: 50, y: 24 }, // 核心頂點
-          { x: 24, y: 74 },
-          { x: 76, y: 74 }
-        ],
-        edges: [[0,1], [0,2], [1,2]]
+        coords: [[50, 26], [24, 72], [76, 72]],
+        lines: [[0,1], [0,2], [1,2]]
       },
       4: {
-        name: "4 格：菱形金字塔對稱陣列",
-        coords: [
-          { x: 50, y: 20 }, // 核心頂點
-          { x: 22, y: 52 },
-          { x: 78, y: 52 },
-          { x: 50, y: 82 }
-        ],
-        edges: [[0,1], [0,2], [1,3], [2,3], [1,2]]
+        coords: [[50, 50], [50, 18], [22, 50], [78, 50]],
+        lines: [[0,1], [0,2], [0,3], [1,2], [1,3]]
       },
       5: {
-        name: "5 格：十字核心星陣列",
-        coords: [
-          { x: 50, y: 50 }, // 中心核心
-          { x: 50, y: 17 },
-          { x: 80, y: 50 },
-          { x: 50, y: 83 },
-          { x: 20, y: 50 }
-        ],
-        edges: [[0,1], [0,2], [0,3], [0,4], [1,2], [2,3], [3,4], [4,1]]
+        coords: [[50, 52], [50, 20], [80, 52], [50, 84], [20, 52]],
+        lines: [[0,1], [0,2], [0,3], [0,4], [1,2], [1,4], [2,3], [3,4]]
       },
       6: {
-        name: "6 格：正方形＋雙頂點（六角雙三角陣列）",
-        coords: [
-          { x: 50, y: 17 }, // 上頂點核心
-          { x: 22, y: 38 },
-          { x: 78, y: 38 },
-          { x: 22, y: 66 },
-          { x: 78, y: 66 },
-          { x: 50, y: 85 }  // 下頂點總結
-        ],
-        edges: [[0,1], [0,2], [1,2], [1,3], [2,4], [3,4], [3,5], [4,5]]
+        coords: [[50, 18], [22, 42], [78, 42], [22, 68], [78, 68], [50, 86]],
+        lines: [[0,1], [0,2], [1,3], [2,4], [3,5], [4,5], [1,2], [3,4]]
       },
       7: {
-        name: "7 格：六角蜂巢星＋中心核心陣列",
-        coords: [
-          { x: 50, y: 50 }, // 中心核心
-          { x: 50, y: 16 },
-          { x: 80, y: 33 },
-          { x: 80, y: 67 },
-          { x: 50, y: 84 },
-          { x: 20, y: 67 },
-          { x: 20, y: 33 }
-        ],
-        edges: [[0,1], [0,2], [0,3], [0,4], [0,5], [0,6], [1,2], [2,3], [3,4], [4,5], [5,6], [6,1]]
-      },
-      8: {
-        name: "8 格：八角星環陣列",
-        coords: [
-          { x: 50, y: 15 }, // 上方核心
-          { x: 77, y: 25 },
-          { x: 84, y: 50 },
-          { x: 77, y: 75 },
-          { x: 50, y: 85 },
-          { x: 23, y: 75 },
-          { x: 16, y: 50 },
-          { x: 23, y: 25 }
-        ],
-        edges: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0],[0,4],[2,6]]
-      },
-      9: {
-        name: "9 格：3×3 九宮格標準矩陣",
-        coords: [
-          { x: 50, y: 50 }, // 中心核心 (第1筆放正中央)
-          { x: 20, y: 19 },
-          { x: 50, y: 19 },
-          { x: 80, y: 19 },
-          { x: 80, y: 50 },
-          { x: 80, y: 81 },
-          { x: 50, y: 81 },
-          { x: 20, y: 81 },
-          { x: 20, y: 50 }
-        ],
-        edges: [[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8]]
+        coords: [[50, 50], [50, 16], [82, 36], [82, 68], [50, 86], [18, 68], [18, 36]],
+        lines: [[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[1,2],[2,3],[3,4],[4,5],[5,6],[6,1]]
       }
     };
 
-    let currentUnitKey = "PHY-1-1";
-    let currentUnit = null;
-    let nodeStates = []; // 'normal' | 'blank' | 'revealed'
-    let lastBlanks = [];
+    // ===== 狀態管理 =====
+    let savedData = {};
+    try {
+      savedData = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (e) { savedData = {}; }
 
-    // 初始化下拉選單與 URL ?unit= 參數解析
-    function initApp() {
-      const select = document.getElementById("unitSelect");
-      select.innerHTML = "";
-      Object.keys(UNITS_DATA).forEach(key => {
-        const opt = document.createElement("option");
-        opt.value = key;
-        opt.textContent = UNITS_DATA[key].title;
-        select.appendChild(opt);
-      });
+    let currentVolId = "elec3";
+    let currentUnitKey = "";
+    let currentSecName = "";
+    let maskedSet = new Set();
 
-      const params = new URLSearchParams(window.location.search);
-      const urlUnit = params.get("unit");
-      if (urlUnit && UNITS_DATA[urlUnit]) {
-        currentUnitKey = urlUnit;
-      }
-      select.value = currentUnitKey;
-      loadUnit(currentUnitKey, false);
-    }
-
-    // 載入指定單元
-    function loadUnit(key, updateUrl = true) {
-      currentUnitKey = key;
-      currentUnit = JSON.parse(JSON.stringify(UNITS_DATA[key]));
-      nodeStates = currentUnit.nodes.map(() => "normal");
-      lastBlanks = [];
-
-      if (updateUrl) {
-        const url = new URL(window.location);
-        url.searchParams.set("unit", key);
-        window.history.replaceState({}, "", url);
-      }
-
-      updatePdfButton();
-      renderGeometry();
-    }
-
-    function handleUnitChange() {
-      const key = document.getElementById("unitSelect").value;
-      loadUnit(key, true);
-    }
-
-    // 更新「講義導航」按鈕狀態
-    function updatePdfButton() {
-      const btn = document.getElementById("pdfNavBtn");
-      const available = Boolean(currentUnit?.pdfUrl?.trim());
-      btn.disabled = !available;
-      if (available) btn.classList.remove("disabled");
-      else btn.classList.add("disabled");
-      btn.textContent = available ? "📄 講義導航" : "📄 講義建置中";
-      btn.title = available ? "開啟本單元 PDF 講義" : "本單元尚未提供講義";
-    }
-
-    function openUnitPdf() {
-      const url = currentUnit?.pdfUrl?.trim();
-      if (url) window.open(url, "_blank", "noopener,noreferrer");
-    }
-
-    function copyUnitUrl() {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        alert("已複製本單元專屬練習連結！可直接貼給學生：\n" + window.location.href);
-      });
-    }
-
-    // 渲染多邊形幾何圖形與連線
-    function renderGeometry() {
-      const count = Math.min(9, Math.max(3, currentUnit.nodes.length));
-      const layout = GEOMETRY_LAYOUTS[count];
-
-      document.getElementById("stageTitle").textContent = currentUnit.title;
-      document.getElementById("geoShapeLabel").textContent = layout.name;
-
-      const canvas = document.getElementById("geoCanvas");
-      const svg = document.getElementById("geoLines");
-
-      // 清除舊節點
-      canvas.querySelectorAll(".geo-node").forEach(el => el.remove());
-
-      // 繪製 SVG 幾何連線
-      let linesHTML = "";
-      layout.edges.forEach(([fromIdx, toIdx]) => {
-        const p1 = layout.coords[fromIdx];
-        const p2 = layout.coords[toIdx];
-        if (p1 && p2) {
-          linesHTML += `<line x1="${p1.x * 10}" y1="${p1.y * 6}" x2="${p2.x * 10}" y2="${p2.y * 6}" stroke="#334155" stroke-width="2.5" stroke-dasharray="6,4" />`;
-        }
-      });
-      svg.innerHTML = linesHTML;
-
-      // 生成幾何卡片節點
-      currentUnit.nodes.slice(0, count).forEach((node, idx) => {
-        const pos = layout.coords[idx];
-        const state = nodeStates[idx];
-        const isCore = (idx === currentUnit.coreIndex);
-
-        const div = document.createElement("div");
-        div.className = "geo-node";
-        if (isCore) div.classList.add("is-core");
-        if (state === "blank") div.classList.add("is-blank");
-        if (state === "revealed") div.classList.add("is-revealed");
-
-        div.style.left = `${pos.x}%`;
-        div.style.top = `${pos.y}%`;
-        div.onclick = () => toggleSingleNode(idx);
-
-        const badge = document.createElement("span");
-        badge.className = "node-badge";
-        badge.textContent = isCore ? "★ 核心錨點" : `#${idx + 1}`;
-
-        const titleEl = document.createElement("div");
-        titleEl.className = "node-title";
-        titleEl.textContent = node.title;
-
-        const bodyEl = document.createElement("div");
-        bodyEl.className = "node-body";
-        bodyEl.textContent = state === "blank" ? "？" : node.body;
-
-        div.appendChild(badge);
-        div.appendChild(titleEl);
-        div.appendChild(bodyEl);
-        canvas.appendChild(div);
-      });
-    }
-
-    // 隨機跳格挖空
-    function jumpBlanks() {
-      const count = parseInt(document.getElementById("blankCount").value, 10);
-      const protectCore = document.getElementById("protectCore").checked;
-      const total = currentUnit.nodes.length;
-
-      let pool = [];
-      for (let i = 0; i < total; i++) {
-        if (protectCore && i === currentUnit.coreIndex) continue;
-        pool.push(i);
-      }
-
-      if (count === 1 && lastBlanks.length === 1 && pool.length > 1) {
-        pool = pool.filter(i => i !== lastBlanks[0]);
-      }
-
-      const selected = [];
-      for (let i = 0; i < count && pool.length > 0; i++) {
-        const r = Math.floor(Math.random() * pool.length);
-        selected.push(pool[r]);
-        pool.splice(r, 1);
-      }
-
-      lastBlanks = selected;
-      nodeStates = currentUnit.nodes.map((_, i) => selected.includes(i) ? "blank" : "normal");
-      renderGeometry();
-    }
-
-    // 顯示所有答案
-    function revealAll() {
-      let changed = false;
-      nodeStates = nodeStates.map(s => {
-        if (s === "blank") {
-          changed = true;
-          return "revealed";
-        }
-        return s;
-      });
-      if (changed) renderGeometry();
-    }
-
-    // 全部恢復正常
-    function resetAll() {
-      nodeStates = currentUnit.nodes.map(() => "normal");
-      lastBlanks = [];
-      renderGeometry();
-    }
-
-    // 點擊單一節點切換狀態
-    function toggleSingleNode(idx) {
-      if (nodeStates[idx] === "normal") {
-        nodeStates[idx] = "blank";
-      } else if (nodeStates[idx] === "blank") {
-        nodeStates[idx] = "revealed";
-      } else {
-        nodeStates[idx] = "normal";
-      }
-      renderGeometry();
-    }
-
-    // ================= 編輯視窗功能 =================
-    let editBufferNodes = [];
-
-    function openEditModal() {
-      editBufferNodes = JSON.parse(JSON.stringify(currentUnit.nodes));
-      document.getElementById("nodeCountSelect").value = String(editBufferNodes.length);
-      renderEditList();
-      document.getElementById("editModal").classList.add("open");
-    }
-
-    function closeEditModal() {
-      document.getElementById("editModal").classList.remove("open");
-    }
-
-    function syncEditBuffer() {
-      editBufferNodes.forEach((node, idx) => {
-        const tEl = document.getElementById(`edit-title-${idx}`);
-        const bEl = document.getElementById(`edit-body-${idx}`);
-        if (tEl) node.title = tEl.value;
-        if (bEl) node.body = bEl.value;
-      });
-    }
-
-    function changeEditNodeCount() {
-      syncEditBuffer();
-      const target = parseInt(document.getElementById("nodeCountSelect").value, 10);
-      while (editBufferNodes.length < target) {
-        editBufferNodes.push({
-          title: `子概念 #${editBufferNodes.length + 1}`,
-          body: "請輸入推演內容"
+    // 展開所有單元清單供深藍下拉選單使用
+    const ALL_UNITS = [];
+    CHEMISTRY_DATA.forEach(vol => {
+      vol.chapters.forEach(ch => {
+        ch.sections.forEach(sec => {
+          ALL_UNITS.push({
+            key: `${vol.id}__${sec}`,
+            volId: vol.id,
+            volTab: vol.tab,
+            ch: ch.ch,
+            sec: sec
+          });
         });
-      }
-      editBufferNodes = editBufferNodes.slice(0, target);
-      renderEditList();
-    }
-
-    function renderEditList() {
-      const container = document.getElementById("editList");
-      container.innerHTML = "";
-      editBufferNodes.forEach((node, idx) => {
-        const card = document.createElement("div");
-        card.className = idx === 0 ? "edit-card core-card" : "edit-card";
-
-        const label = document.createElement("div");
-        label.style.fontSize = "0.8rem";
-        label.style.fontWeight = "700";
-        label.style.color = idx === 0 ? "#eab308" : "#94a3b8";
-        label.textContent = idx === 0 ? "第 1 格（★ 核心錨點）" : `第 ${idx + 1} 格`;
-
-        const input = document.createElement("input");
-        input.type = "text";
-        input.id = `edit-title-${idx}`;
-        input.value = node.title;
-
-        const textarea = document.createElement("textarea");
-        textarea.id = `edit-body-${idx}`;
-        textarea.value = node.body;
-
-        card.appendChild(label);
-        card.appendChild(input);
-        card.appendChild(textarea);
-        container.appendChild(card);
       });
-    }
-
-    function saveEdits() {
-      syncEditBuffer();
-      currentUnit.nodes = JSON.parse(JSON.stringify(editBufferNodes));
-      closeEditModal();
-      resetAll();
-    }
-
-    // 鍵盤快捷鍵
-    document.addEventListener("keydown", e => {
-      if (document.getElementById("editModal").classList.contains("open")) return;
-      if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
-
-      if (e.code === "Space") {
-        e.preventDefault();
-        jumpBlanks();
-      } else if (e.code === "Enter") {
-        e.preventDefault();
-        revealAll();
-      }
     });
 
-    initApp();
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function getUnitData(unitKey, secName) {
+      if (savedData[unitKey]) return savedData[unitKey];
+      if (DEFAULT_RESOURCES[unitKey]) return JSON.parse(JSON.stringify(DEFAULT_RESOURCES[unitKey]));
+      return {
+        animConceptUrl: "",
+        animQuizUrl: "",
+        pdfConceptUrl: "",
+        pdfQuizUrl: "",
+        onePlusN: [
+          { label: "核心觀念 (1)", content: `此處填入「${secName}」的 1 個核心出發點` },
+          { label: "衍生重點 A", content: "對應的判斷標準或公式" },
+          { label: "衍生重點 B", content: "常見變化題型" },
+          { label: "衍生重點 C", content: "考試高頻陷阱" }
+        ],
+        count: 5,
+        nodes: [
+          { title: `★ 核心「1」：${secName.replace(/^\d+-\d+\s*/, "")}`, desc: "點右上角「自訂 / 調格數」可編輯核心定義" },
+          { title: "重點 2", desc: "關鍵條件或定義" },
+          { title: "重點 3", desc: "核心公式或判斷標準" },
+          { title: "重點 4", desc: "代表性生活／實驗應用" },
+          { title: "重點 5", desc: "段考與學測常見陷阱" }
+        ]
+      };
+    }
+
+    // ===== 白底目錄渲染 =====
+    function renderTabs() {
+      const tabsEl = document.getElementById("navTabs");
+      tabsEl.innerHTML = "";
+      CHEMISTRY_DATA.forEach(vol => {
+        const btn = document.createElement("button");
+        btn.className = "nav-tab" + (vol.id === currentVolId ? " active" : "");
+        btn.textContent = vol.tab;
+        btn.onclick = () => { currentVolId = vol.id; showCatalog(); };
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function showCatalog() {
+      document.getElementById("catalogView").style.display = "block";
+      document.getElementById("lessonView").classList.remove("active");
+      renderTabs();
+      const vol = CHEMISTRY_DATA.find(v => v.id === currentVolId);
+      document.getElementById("volumeTitle").textContent = vol.title;
+      const list = document.getElementById("chapterList");
+      list.innerHTML = "";
+      vol.chapters.forEach(chObj => {
+        const block = document.createElement("div");
+        block.className = "chapter-block";
+        block.innerHTML = `<div class="chapter-heading">${chObj.ch}</div>`;
+        const wrap = document.createElement("div");
+        wrap.className = "section-links";
+        chObj.sections.forEach(sec => {
+          const b = document.createElement("button");
+          b.className = "section-btn";
+          b.textContent = sec;
+          b.onclick = () => openLesson(vol.id, sec);
+          wrap.appendChild(b);
+        });
+        block.appendChild(wrap);
+        list.appendChild(block);
+      });
+    }
+
+    function openLesson(volId, secName) {
+      currentVolId = volId;
+      currentSecName = secName;
+      currentUnitKey = `${volId}__${secName}`;
+      renderTabs();
+      document.getElementById("catalogView").style.display = "none";
+      document.getElementById("lessonView").classList.add("active");
+      document.getElementById("lessonTopicTitle").textContent = `主題：${secName}`;
+      const defBtn = document.querySelector('.cell-btn[data-mode="anim_concept"]');
+      selectMatrixMode("anim_concept", defBtn);
+    }
+
+    function selectMatrixMode(mode, clickedBtn) {
+      document.querySelectorAll(".cell-btn").forEach(b => b.classList.remove("selected"));
+      if (clickedBtn) clickedBtn.classList.add("selected");
+      const data = getUnitData(currentUnitKey, currentSecName);
+      const panel = document.getElementById("contentPanel");
+
+      if (mode === "anim_concept") {
+        panel.innerHTML = `<div class="panel-title">🎬 動畫｜觀念（黃金三幕劇入口）</div>` +
+          (data.animConceptUrl
+            ? `<iframe width="100%" height="420" src="${data.animConceptUrl}" frameborder="0" allowfullscreen></iframe>`
+            : `<div class="placeholder-box">尚未填入本節「觀念動畫」網址。<br><small>在程式碼的 <code>DEFAULT_RESOURCES</code> 中填入 YouTube 或 MP4 連結即可播放。</small></div>`);
+      } else if (mode === "anim_quiz") {
+        panel.innerHTML = `<div class="panel-title">🎬 動畫｜題目（代表性例題解析）</div>` +
+          (data.animQuizUrl
+            ? `<iframe width="100%" height="420" src="${data.animQuizUrl}" frameborder="0" allowfullscreen></iframe>`
+            : `<div class="placeholder-box">尚未填入本節「題目動畫」網址。</div>`);
+      } else if (mode === "pdf_concept") {
+        panel.innerHTML = `<div class="panel-title">📄 PDF 圖檔｜觀念講義</div>
+          <div class="placeholder-box">NotebookLM 觀念整理 PDF 圖檔區
+            ${data.pdfConceptUrl ? `<br><a href="${data.pdfConceptUrl}" target="_blank">開啟觀念 PDF</a>` : `<br><small>（填入 <code>pdfConceptUrl</code> 後顯示連結按鈕）</small>`}
+          </div>`;
+      } else if (mode === "pdf_quiz") {
+        panel.innerHTML = `<div class="panel-title">📄 PDF 圖檔｜練習題目</div>
+          <div class="placeholder-box">70 題分層練習或歷屆試題 PDF 區
+            ${data.pdfQuizUrl ? `<br><a href="${data.pdfQuizUrl}" target="_blank">開啟題目 PDF</a>` : `<br><small>（填入 <code>pdfQuizUrl</code> 後顯示連結按鈕）</small>`}
+          </div>`;
+      } else if (mode === "one_n_interactive") {
+        panel.innerHTML = `
+          <div class="panel-title">🔗 1+N 因果推導互動（點擊黑塊揭曉答案）</div>
+          <div class="toolbar-white">
+            <button class="tool-btn-white" id="maskAllOneN">全部遮擋 N 項目</button>
+            <button class="tool-btn-white" id="showAllOneN">全部顯示</button>
+          </div>
+          <table class="one-plus-n-table">
+            <thead><tr><th style="width:170px;">結構節點</th><th>關鍵推論（點擊可遮擋／揭曉）</th></tr></thead>
+            <tbody id="oneNBody"></tbody>
+          </table>`;
+        const tb = document.getElementById("oneNBody");
+        (data.onePlusN || []).forEach((r, idx) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td><strong>${r.label}</strong></td><td><span class="mask-span ${idx === 0 ? "" : "masked"}">${r.content}</span></td>`;
+          tr.querySelector(".mask-span").onclick = function () { this.classList.toggle("masked"); };
+          tb.appendChild(tr);
+        });
+        document.getElementById("maskAllOneN").onclick = () => {
+          document.querySelectorAll(".mask-span").forEach((el, i) => { if (i > 0) el.classList.add("masked"); });
+        };
+        document.getElementById("showAllOneN").onclick = () => {
+          document.querySelectorAll(".mask-span").forEach(el => el.classList.remove("masked"));
+        };
+      }
+    }
+
+    // ===== 深藍科技風 3～9 幾何記憶矩陣彈窗 =====
+    const geoModal = document.getElementById("geoModal");
+    const geoUnitSelect = document.getElementById("geoUnitSelect");
+
+    function populateGeoUnitSelect() {
+      geoUnitSelect.innerHTML = "";
+      CHEMISTRY_DATA.forEach(vol => {
+        const og = document.createElement("optgroup");
+        og.label = vol.tab;
+        vol.chapters.forEach(ch => {
+          ch.sections.forEach(sec => {
+            const opt = document.createElement("option");
+            opt.value = `${vol.id}__${sec}`;
+            opt.textContent = `[${vol.tab}] ${sec}`;
+            og.appendChild(opt);
+          });
+        });
+        geoUnitSelect.appendChild(og);
+      });
+    }
+
+    function openGeoModal(unitKey) {
+      populateGeoUnitSelect();
+      const targetKey = unitKey || currentUnitKey || ALL_UNITS[0].key;
+      const found = ALL_UNITS.find(u => u.key === targetKey) || ALL_UNITS[0];
+      currentUnitKey = found.key;
+      currentSecName = found.sec;
+      currentVolId = found.volId;
+      geoUnitSelect.value = found.key;
+      maskedSet.clear();
+      document.getElementById("editDrawer").classList.remove("open");
+      renderGeoBoard();
+      geoModal.classList.add("open");
+    }
+
+    function ensureNodeArray(data, count) {
+      while (data.nodes.length < count) {
+        const idx = data.nodes.length + 1;
+        data.nodes.push({ title: `重點 ${idx}`, desc: "點擊「自訂 / 調格數」填入內容" });
+      }
+      return data.nodes.slice(0, count);
+    }
+
+    function renderGeoBoard() {
+      const data = getUnitData(currentUnitKey, currentSecName);
+      const count = Math.min(9, Math.max(3, Number(data.count) || 5));
+      const nodes = ensureNodeArray(data, count);
+
+      document.getElementById("stageUnitLabel").textContent = currentSecName;
+      document.getElementById("stageShapeBadge").textContent = SHAPE_LABELS[count];
+      const board = document.getElementById("geoBoard");
+      board.innerHTML = "";
+
+      if (count <= 7) {
+        const layout = SHAPE_LAYOUTS[count];
+        const box = document.createElement("div");
+        box.className = "canvas-box";
+
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("class", "canvas-lines");
+        svg.setAttribute("viewBox", "0 0 100 100");
+        svg.setAttribute("preserveAspectRatio", "none");
+        layout.lines.forEach(([a, b]) => {
+          const ln = document.createElementNS(svgNS, "line");
+          ln.setAttribute("x1", layout.coords[a][0]);
+          ln.setAttribute("y1", layout.coords[a][1]);
+          ln.setAttribute("x2", layout.coords[b][0]);
+          ln.setAttribute("y2", layout.coords[b][1]);
+          ln.setAttribute("stroke", "#334155");
+          ln.setAttribute("stroke-width", "0.45");
+          ln.setAttribute("stroke-dasharray", "1.4 1.2");
+          svg.appendChild(ln);
+        });
+        box.appendChild(svg);
+
+        nodes.forEach((n, i) => {
+          const card = createNodeCard(n, i, i === 0);
+          card.style.left = layout.coords[i][0] + "%";
+          card.style.top = layout.coords[i][1] + "%";
+          box.appendChild(card);
+        });
+        board.appendChild(box);
+      } else {
+        // 8 或 9 格九宮格
+        const grid = document.createElement("div");
+        grid.className = "grid-9-board";
+        let nodeIdx = 0;
+        for (let slot = 0; slot < 9; slot++) {
+          if (count === 8 && slot === 4) {
+            const empty = document.createElement("div");
+            empty.className = "grid-empty-center";
+            empty.textContent = "空心留白（外圍 8 格）";
+            grid.appendChild(empty);
+          } else {
+            const isCore = (count === 9 && slot === 4);
+            grid.appendChild(createNodeCard(nodes[nodeIdx], nodeIdx, isCore));
+            nodeIdx++;
+          }
+        }
+        board.appendChild(grid);
+      }
+    }
+
+    function createNodeCard(node, idx, isCore) {
+      const card = document.createElement("div");
+      card.className = "node-card" + (isCore ? " core" : "") + (maskedSet.has(idx) ? " masked" : "");
+      card.innerHTML = `
+        <div class="node-tag">${isCore ? "★ 核心錨點" : `#${idx + 1}`}</div>
+        <div class="node-title">${escapeHtml(node.title)}</div>
+        <div class="node-desc">${escapeHtml(node.desc).replace(/\n/g, "<br>")}</div>
+      `;
+      card.onclick = () => {
+        if (maskedSet.has(idx)) maskedSet.delete(idx);
+        else maskedSet.add(idx);
+        card.classList.toggle("masked");
+      };
+      return card;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderEditDrawer() {
+      const data = getUnitData(currentUnitKey, currentSecName);
+      const count = Number(document.getElementById("shapeCountSelect").value) || data.count || 5;
+      const nodes = ensureNodeArray(data, count);
+      const grid = document.getElementById("editGrid");
+      grid.innerHTML = "";
+      nodes.forEach((n, i) => {
+        const div = document.createElement("div");
+        div.className = "edit-item";
+        div.innerHTML = `
+          <label>${i === 0 ? "★ 核心錨點 (第 1 格)" : `第 ${i + 1} 格`}</label>
+          <input type="text" data-i="${i}" class="edit-title" value="${escapeHtml(n.title)}" />
+          <textarea rows="2" data-i="${i}" class="edit-desc">${escapeHtml(n.desc)}</textarea>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    // ===== 事件綁定 =====
+    document.getElementById("brandHomeBtn").onclick = showCatalog;
+    document.getElementById("backBtn").onclick = showCatalog;
+    document.querySelectorAll('.cell-btn[data-mode]').forEach(btn => {
+      btn.addEventListener("click", () => selectMatrixMode(btn.dataset.mode, btn));
+    });
+    document.getElementById("openGeoModalBtn").onclick = () => openGeoModal(currentUnitKey);
+    document.getElementById("closeGeoModalBtn").onclick = () => geoModal.classList.remove("open");
+
+    geoUnitSelect.onchange = () => {
+      const found = ALL_UNITS.find(u => u.key === geoUnitSelect.value);
+      if (found) {
+        currentUnitKey = found.key;
+        currentSecName = found.sec;
+        currentVolId = found.volId;
+        maskedSet.clear();
+        renderGeoBoard();
+      }
+    };
+
+    document.getElementById("randomMaskBtn").onclick = () => {
+      const data = getUnitData(currentUnitKey, currentSecName);
+      const count = Math.min(9, Math.max(3, Number(data.count) || 5));
+      const keepCore = document.getElementById("keepCoreChk").checked;
+      const modeVal = document.getElementById("maskCountSelect").value;
+      const pool = [];
+      for (let i = 0; i < count; i++) {
+        if (keepCore && i === 0) continue;
+        pool.push(i);
+      }
+      maskedSet.clear();
+      if (modeVal === "all") {
+        pool.forEach(i => maskedSet.add(i));
+      } else {
+        const n = Math.min(Number(modeVal), pool.length);
+        for (let k = pool.length - 1; k > 0; k--) {
+          const j = Math.floor(Math.random() * (k + 1));
+          [pool[k], pool[j]] = [pool[j], pool[k]];
+        }
+        pool.slice(0, n).forEach(i => maskedSet.add(i));
+      }
+      renderGeoBoard();
+    };
+
+    document.getElementById("revealOneBtn").onclick = () => {
+      if (maskedSet.size === 0) { showToast("目前沒有被遮擋的格子"); return; }
+      const first = maskedSet.values().next().value;
+      maskedSet.delete(first);
+      renderGeoBoard();
+    };
+
+    document.getElementById("showAllGeoBtn").onclick = () => {
+      maskedSet.clear();
+      renderGeoBoard();
+    };
+
+    document.getElementById("toggleEditBtn").onclick = () => {
+      const dr = document.getElementById("editDrawer");
+      const data = getUnitData(currentUnitKey, currentSecName);
+      document.getElementById("shapeCountSelect").value = String(data.count || 5);
+      dr.classList.toggle("open");
+      if (dr.classList.contains("open")) renderEditDrawer();
+    };
+
+    document.getElementById("shapeCountSelect").onchange = renderEditDrawer;
+    document.getElementById("closeEditBtn").onclick = () => {
+      document.getElementById("editDrawer").classList.remove("open");
+    };
+
+    document.getElementById("saveGeoEditBtn").onclick = () => {
+      const data = getUnitData(currentUnitKey, currentSecName);
+      const count = Number(document.getElementById("shapeCountSelect").value) || 5;
+      const titles = document.querySelectorAll(".edit-title");
+      const descs = document.querySelectorAll(".edit-desc");
+      const newNodes = [];
+      for (let i = 0; i < count; i++) {
+        newNodes.push({
+          title: titles[i] ? titles[i].value.trim() : `重點 ${i + 1}`,
+          desc: descs[i] ? descs[i].value.trim() : ""
+        });
+      }
+      data.count = count;
+      data.nodes = newNodes;
+      savedData[currentUnitKey] = data;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedData));
+      maskedSet.clear();
+      renderGeoBoard();
+      document.getElementById("editDrawer").classList.remove("open");
+      showToast("已儲存此單元的幾何節點設定！");
+    };
+
+    document.getElementById("geoPdfNavBtn").onclick = () => {
+      const data = getUnitData(currentUnitKey, currentSecName);
+      if (data.pdfConceptUrl) {
+        window.open(data.pdfConceptUrl, "_blank");
+      } else {
+        showToast("尚未填入本單元 PDF 講義網址");
+      }
+    };
+
+    document.getElementById("geoCopyLinkBtn").onclick = () => {
+      const url = new URL(window.location.href);
+      url.searchParams.set("unit", currentUnitKey);
+      navigator.clipboard.writeText(url.toString()).then(() => {
+        showToast("已複製此單元直達連結！");
+      }).catch(() => {
+        showToast("連結已產生：" + url.toString());
+      });
+    };
+
+    // ===== 啟動初始化（支援 ?unit= 直達深藍視窗） =====
+    showCatalog();
+    const initUnit = new URLSearchParams(window.location.search).get("unit");
+    if (initUnit && ALL_UNITS.some(u => u.key === initUnit)) {
+      openGeoModal(initUnit);
+    }
   </script>
 </body>
 </html>
